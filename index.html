@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Tailwind & DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <style>
+        * {
+            font-family: "Manrope", sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50">
+    <div class="mx-auto min-h-screen w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <header>
+            <section>
+                <h1 class="mb-2 text-3xl font-bold text-slate-800 sm:text-4xl">Job Application Dashboard</h1>
+                <p class="mb-6 text-sm text-slate-500 sm:text-base">Track your job progress and organize interview-ready opportunities in one place.</p>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <article class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
+                        <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Total</p>
+                        <p class="mt-2 text-4xl font-bold text-slate-900" id="total">0</p>
+                    </article>
+
+                    <article class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
+                        <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Interview</p>
+                        <p class="mt-2 text-4xl font-bold text-emerald-500" id="interview">0</p>
+                    </article>
+
+                    <article class="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
+                        <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">Rejected</p>
+                        <p class="mt-2 text-4xl font-bold text-red-500" id="rejected">0</p>
+                    </article>
+                </div>
+            </section>
+        </header>
+
+        <main class="mt-8">
+            <section class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
+                <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <h2 class="text-2xl font-bold tracking-tight text-[#002B5B]">Available Jobs</h2>
+                    <p id="available-count" class="text-sm font-semibold uppercase tracking-wide text-slate-500">0 jobs</p>
+                </div>
+
+                <div class="mb-6 flex flex-wrap gap-3">
+                    <button data-tab="all" class="rounded-md bg-[#4285F4] px-8 py-2 text-sm font-medium text-white shadow-sm">All</button>
+                    <button data-tab="interview" class="rounded-md border border-gray-100 bg-white px-6 py-2 text-sm font-medium text-slate-500 shadow-sm hover:bg-gray-50">Interview</button>
+                    <button data-tab="rejected" class="rounded-md border border-gray-100 bg-white px-6 py-2 text-sm font-medium text-slate-500 shadow-sm hover:bg-gray-50">Rejected</button>
+                </div>
+
+                <section id="allcards" class="space-y-5"></section>
+            </section>
+        </main>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
